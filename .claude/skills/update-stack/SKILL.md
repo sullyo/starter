@@ -1,0 +1,41 @@
+---
+name: update-stack
+description: Audit this repo and bring it up to date - packages, shadcn components, the design skills, Next.js and Convex changes, security advisories, CI. Use when asked to "update everything", "audit the repo", "is this up to date?", on a monthly schedule, or when a Dependabot pull request needs a second look.
+---
+
+# Update the stack
+
+Work on a branch. One pull request, shipped with the `ship` skill. Small safe steps: after each group below, run `pnpm check`. If a step breaks the build and the fix is not obvious, revert that step, note it in the pull request, and carry on.
+
+## 1. See where things stand
+
+- `pnpm outdated -r`
+- `pnpm audit --prod`
+- `pnpm doctor`
+- Open Dependabot pull requests: `gh pr list --author app/dependabot`
+
+## 2. Packages
+
+1. Minor and patch updates: `pnpm update -r`, then `pnpm check`.
+2. Majors, one at a time: `pnpm update -r --latest <package>`. Before each, read its upgrade notes. For Next.js and Convex, read the docs shipped in `node_modules/next/dist/docs/` and `node_modules/convex/docs/` after installing; they match the new version. Use the official codemod when there is one (`pnpm dlx @next/codemod@latest upgrade`).
+3. Keep `react`, `react-dom` and their types on the same version everywhere. Keep `typescript` on the newest version Next.js supports.
+4. pnpm itself: update `packageManager` in `package.json`, and the Node version in `.github/workflows/ci.yml` to the current LTS.
+
+## 3. shadcn/ui components
+
+For each file in `packages/ui/src/components`, `pnpm dlx shadcn@latest add <name> --diff -c apps/web` shows what changed upstream. Take the updates for components nobody customised here. For customised ones, merge by hand and keep the local changes.
+
+## 4. Design skills
+
+`npx skills update -p -y` refreshes `hallmark` and `design-taste-frontend` from the sources in `skills-lock.json`. Skim what changed before committing: skills run with full agent permissions.
+
+## 5. Health check
+
+- Remove packages nothing imports.
+- `.env.example` lists every variable the code reads, and nothing else.
+- `AGENTS.md`, the README and the skills in `.claude/skills/` still describe the repo as it is. Fix what drifted.
+- Close Dependabot pull requests this update covers.
+
+## 6. Report
+
+In the pull request and to the owner, in plain words: what was updated, what was skipped and why, and anything they need to decide.

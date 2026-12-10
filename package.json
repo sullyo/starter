@@ -3,26 +3,38 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "build": "turbo build",
     "dev": "turbo dev",
-    "lint": "turbo lint",
-    "format": "turbo format",
-    "typecheck": "turbo typecheck"
+    "build": "turbo build",
+    "build:vercel": "node scripts/vercel-build.mjs",
+    "web": "pnpm --filter web dev",
+    "backend": "pnpm --filter @workspace/backend dev",
+    "backend:push": "pnpm --filter @workspace/backend exec convex dev --once",
+    "lint": "oxlint .",
+    "lint:fix": "oxlint --fix .",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check .",
+    "typecheck": "turbo typecheck",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm build",
+    "doctor": "node scripts/doctor.mjs",
+    "prepare": "husky"
   },
   "devDependencies": {
-    "@workspace/eslint-config": "*",
-    "@workspace/typescript-config": "*",
-    "prettier": "^3.10.1",
-    "prettier-plugin-tailwindcss": "^0.8.1",
+    "@workspace/typescript-config": "workspace:*",
+    "husky": "^9.0.11",
+    "lint-staged": "^15.5.2",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
     "turbo": "^2.11.13",
-    "typescript": "^5"
+    "typescript": "~6.0.2"
   },
-  "packageManager": "npm@11.19.0",
+  "lint-staged": {
+    "*.{js,ts,cjs,mjs,jsx,tsx,json,jsonc}": [
+      "oxfmt --no-error-on-unmatched-pattern",
+      "oxlint --fix --no-error-on-unmatched-pattern"
+    ]
+  },
   "engines": {
-    "node": ">=20.9.0"
+    "node": ">=22"
   },
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ]
+  "packageManager": "pnpm@11.25.0"
 }

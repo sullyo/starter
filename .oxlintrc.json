@@ -1,0 +1,44 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "rules": {
+    "eslint/no-unused-vars": "off",
+    "no-unused-vars": [
+      "warn",
+      {
+        "fix": {
+          "imports": "fix",
+          "variables": "off"
+        }
+      }
+    ],
+    "no-console": "warn",
+    "no-param-reassign": "warn",
+    "default-param-last": "error",
+    "typescript/no-inferrable-types": "error",
+    "typescript/prefer-as-const": "error",
+    "react/button-has-type": "warn"
+  },
+  "ignorePatterns": [
+    "**/node_modules/**/*",
+    "**/dist",
+    "**/.next",
+    "**/.turbo",
+    "**/convex/_generated/**/*",
+    ".agents/**/*",
+    ".claude/**/*"
+  ],
+  "overrides": [
+    {
+      "files": ["scripts/**"],
+      "rules": {
+        "no-console": "off"
+      }
+    },
+    {
+      "files": ["packages/ui/src/components/**"],
+      "rules": {
+        "no-param-reassign": "off"
+      }
+    }
+  ]
+}

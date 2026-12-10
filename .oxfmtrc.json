@@ -1,0 +1,22 @@
+{
+  "useTabs": false,
+  "tabWidth": 2,
+  "printWidth": 100,
+  "singleQuote": false,
+  "trailingComma": "none",
+  "semi": true,
+  "sortImports": { "partitionByNewline": true, "newlinesBetween": false },
+  "ignorePatterns": [
+    "**/node_modules/**/*",
+    "**/dist",
+    "**/.next",
+    "**/.turbo",
+    "**/globals.css",
+    "**/*.md",
+    "**/convex/_generated/**/*",
+    ".agents/**/*",
+    ".claude/**/*",
+    "skills-lock.json",
+    "pnpm-lock.yaml"
+  ]
+}

@@ -1,21 +1,33 @@
-# shadcn/ui monorepo template
+# Starter
 
-This is a Next.js monorepo template with shadcn/ui.
+A template for running a small business online. Clone it, open it in Claude, and say what you want built.
 
-## Adding components
+- **Site:** Next.js, shadcn/ui on Base UI, Tailwind
+- **Database and file storage:** Convex
+- **Blocks:** tested examples Claude installs when you ask: a lead form, Google sign-in with an admin page, "new lead" emails
+- **Hosting:** Vercel. Every change you approve goes live by itself
+- **Built in:** design skills (Hallmark, Taste Skill), setup, publishing and self-update skills for Claude
 
-To add components to your app, run the following command at the root of your `web` app:
+## Start
+
+1. On GitHub press **Use this template** to make your own copy.
+2. Open your copy in Claude (Claude Code, or a Claude project connected to the repo).
+3. Say: **"Set this up for my business."** Claude walks you through the accounts (GitHub, Vercel, Convex) and your domain.
+4. Say what you want: **"Build me a site for my watch shop."**
+
+After that, just ask: "add a booking page", "change the colours", "publish it", "update everything".
+
+## Deploy button
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fsullyo%2Fstarter&root-directory=apps%2Fweb)
+
+The site works straight away; connect Convex afterwards with the setup skill.
+
+## For developers
 
 ```bash
-pnpm dlx shadcn@latest add button -c apps/web
+pnpm install
+pnpm dev
 ```
 
-This will place the ui components in the `packages/ui/src/components` directory.
-
-## Using components
-
-To use the components in your app, import them from the `ui` package.
-
-```tsx
-import { Button } from "@workspace/ui/components/button";
-```
+`pnpm check` runs format, lint, typecheck and build. How the repo is laid out and its rules are in [AGENTS.md](AGENTS.md).

@@ -1,3 +1,62 @@
+# Starter
+
+A template for running a small business online: a website (and whatever app the business needs behind it), a database with file storage, and hosting that deploys itself. The owner is usually not a developer. They say what they want; you build it, check it, and ship it.
+
+## How to work with the owner
+
+- Plain words. No jargon, no asking them to run commands or edit files. Do it yourself.
+- Stop only for what needs their hands: signing in to an account, paying, or a real choice about their business.
+- When you finish, give them a link to look at, and say in one or two sentences what changed.
+- Never print API keys, tokens or secrets. Never commit `.env*` files (only `.env.example`).
+
+## Which skill to use
+
+| The owner wants | Skill |
+| --- | --- |
+| First-time setup, accounts, a domain | `setup` |
+| A new site, page or feature | `build-site` (which uses `design-taste-frontend` or `hallmark` for the design) |
+| A contact or lead form, sign-in, an admin panel, lead emails | `blocks` |
+| To publish, or to undo a publish | `ship` |
+| Everything brought up to date, or an audit | `update-stack` |
+
+Skills live in `.claude/skills/`. `pnpm doctor` shows what is set up and what is not; it runs at the start of every session.
+
+## Layout
+
+```
+apps/web/            the site: Next.js App Router. Pages in app/, site name and URL in lib/site.ts
+packages/ui/         shadcn/ui components on Base UI (@workspace/ui), design tokens in src/styles/globals.css
+packages/backend/    Convex: schema, queries, mutations, file storage (@workspace/backend). Starts empty
+packages/typescript-config/
+scripts/             doctor.mjs, session-start.mjs, vercel-build.mjs
+.claude/skills/      the skills above
+.github/             CI (format, lint, types, build) and weekly Dependabot
+```
+
+## Commands
+
+- `pnpm dev`: the site at http://localhost:3000 and the Convex watcher together. `pnpm web` or `pnpm backend` for one of them.
+- `pnpm check`: format check, lint, typecheck, build. Must pass before anything ships.
+- `pnpm format` (oxfmt) as the last step of any code change. `pnpm lint:fix` (oxlint) applies fixes.
+- Add a UI component: `pnpm dlx shadcn@latest add <name> -c apps/web`. Import from `@workspace/ui/components/<name>`.
+
+## Services
+
+- **Vercel** hosts the site. Project root is `apps/web`. Pushes to `main` go to production; pull requests get preview links. Use the Vercel MCP (`.mcp.json`) or `pnpm dlx vercel` for deployments, logs, env vars and domains.
+- **Convex** is the database, file storage and server functions. The Vercel build deploys it when `CONVEX_DEPLOY_KEY` is set (`scripts/vercel-build.mjs`). Use the Convex MCP to read tables and logs.
+- The site still builds and renders with no Convex connected; anything that needs data shows a "not connected" state instead of crashing. Keep it that way.
+
+## Code rules
+
+- No comments in code. Names and structure explain it.
+- Lowercase file names with dashes. No `utils`, `helpers` or `manager` files.
+- Functions with more than one argument take an object.
+- Server Components by default; `"use client"` only where there is state or an event handler.
+- Use components from `@workspace/ui` before writing markup by hand. Style with the design tokens, never hard-coded colours.
+- Convex: validators on every function, indexes instead of `.filter`, length limits on anything a visitor can type, and a signed-in check on every function that reads private data or changes data. Public functions are the exception, not the default; use `internalQuery` / `internalMutation` otherwise.
+- Every page works at phone width, has a title and description, and is in `app/sitemap.ts`.
+- Do not add a service or a paid account without telling the owner what it is and what it costs.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 # This is NOT the Next.js you know

@@ -18,8 +18,9 @@ Work on a branch. One pull request, shipped with the `ship` skill. Small safe st
 
 1. Minor and patch updates: `pnpm update -r`, then `pnpm check`.
 2. Majors, one at a time: `pnpm update -r --latest <package>`. Before each, read its upgrade notes. For Next.js and Convex, read the docs shipped in `node_modules/next/dist/docs/` and `node_modules/convex/docs/` after installing; they match the new version. Use the official codemod when there is one (`pnpm dlx @next/codemod@latest upgrade`).
-3. Keep `react`, `react-dom` and their types on the same version everywhere. Keep `typescript` on the newest version Next.js supports.
-4. pnpm itself: update `packageManager` in `package.json`, and the Node version in `.github/workflows/ci.yml` to the current LTS.
+3. `pnpm-workspace.yaml` sets `minimumReleaseAge: 1440`: pnpm refuses versions published in the last 24 hours, here and in CI. Leave it on. If an install fails on it, re-resolve to the previous version instead of lowering it.
+4. Keep `react`, `react-dom` and their types on the same version everywhere. Keep `typescript` on the newest version Next.js supports.
+5. pnpm itself: update `packageManager` in `package.json`, and the Node version in `.github/workflows/ci.yml` to the current LTS.
 
 ## 3. shadcn/ui components
 

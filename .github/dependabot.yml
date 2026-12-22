@@ -5,6 +5,12 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: "expo*"
+      - dependency-name: "babel-preset-expo"
+      - dependency-name: "react-native*"
+      - dependency-name: "react"
+      - dependency-name: "react-dom"
     groups:
       minor-and-patch:
         update-types: [minor, patch]

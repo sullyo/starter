@@ -1,6 +1,6 @@
 # Starter
 
-A template for running a small business online: a website (and whatever app the business needs behind it), a database with file storage, and hosting that deploys itself. The owner is usually not a developer. They say what they want; you build it, check it, and ship it.
+A template for running a small business online: a website (and whatever app the business needs behind it), an optional iPhone and Android app, a database with file storage, and hosting that deploys itself. The owner is usually not a developer. They say what they want; you build it, check it, and ship it.
 
 ## How to work with the owner
 
@@ -13,29 +13,34 @@ A template for running a small business online: a website (and whatever app the 
 
 | The owner wants | Skill |
 | --- | --- |
-| First-time setup, accounts, a domain | `setup` |
+| "start", "ok start", or `pnpm checkup` says "Project named: todo" | `start` |
+| Accounts, going online, a domain | `setup` |
 | A new site, page or feature | `build-site` (which uses `design-taste-frontend` or `hallmark` for the design) |
-| A contact or lead form, sign-in, an admin panel, lead emails | `blocks` |
+| Anything in the phone app: a screen, running it, TestFlight, the App Store | `mobile` |
+| A contact or lead form, sign-in (Convex Auth or Clerk), an admin panel, lead emails | `blocks` |
 | To publish, or to undo a publish | `ship` |
 | Everything brought up to date, or an audit | `update-stack` |
 
-Skills live in `.claude/skills/`. `pnpm doctor` shows what is set up and what is not; it runs at the start of every session.
+Skills live in `.agents/skills/`, where Codex and other agents read them. `.claude/skills/` holds links to the same folders for Claude. Edit only `.agents/skills/`; after adding one, run `node scripts/link-skills.mjs`. The `expo-*` and `eas-*` skills come from Expo: do not edit them, and where they differ from `mobile`, `mobile` wins. `pnpm checkup` shows what is set up and what is not; it runs at the start of every session.
 
 ## Layout
 
 ```
 apps/web/            the site: Next.js App Router. Pages in app/, site name and URL in lib/site.ts
+apps/mobile/         the phone app (optional): Expo. Routes in src/app/, screens in src/screens/, components in src/components/ui, colours in src/theme/tokens.ts
 packages/ui/         shadcn/ui components on Base UI (@workspace/ui), design tokens in src/styles/globals.css
 packages/backend/    Convex: schema, queries, mutations, file storage (@workspace/backend). Starts empty
 packages/typescript-config/
-scripts/             doctor.mjs, session-start.mjs, vercel-build.mjs
-.claude/skills/      the skills above
+scripts/             start.mjs, doctor.mjs, link-skills.mjs, session-start.mjs, vercel-build.mjs
+.agents/skills/      the skills above. .claude/skills/ links here
+.mcp.json            service connections for Claude; .codex/config.toml has the same ones for Codex
 .github/             CI (format, lint, types, build) and weekly Dependabot
 ```
 
 ## Commands
 
 - `pnpm dev`: the site at http://localhost:3000 and the Convex watcher together. `pnpm web` or `pnpm backend` for one of them.
+- `pnpm mobile:ios`: build the phone app and open it in the simulator (first time takes minutes). `pnpm mobile` after that. There is no `mobile` in `pnpm dev`.
 - `pnpm check`: format check, lint, typecheck, build. Must pass before anything ships.
 - `pnpm format` (oxfmt) as the last step of any code change. `pnpm lint:fix` (oxlint) applies fixes.
 - Add a UI component: `pnpm dlx shadcn@latest add <name> -c apps/web`. Import from `@workspace/ui/components/<name>`.
@@ -54,6 +59,7 @@ scripts/             doctor.mjs, session-start.mjs, vercel-build.mjs
 - Server Components by default; `"use client"` only where there is state or an event handler.
 - Use components from `@workspace/ui` before writing markup by hand. Style with the design tokens, never hard-coded colours.
 - Convex: validators on every function, indexes instead of `.filter`, length limits on anything a visitor can type, and a signed-in check on every function that reads private data or changes data. Public functions are the exception, not the default; use `internalQuery` / `internalMutation` otherwise.
+- The phone app cannot use `@workspace/ui` (it is for the browser). It has its own components in `apps/mobile/src/components/ui`, styled with Unistyles and the theme in `src/theme/tokens.ts`. Read the `mobile` skill before changing it.
 - Every page works at phone width, has a title and description, and is in `app/sitemap.ts`.
 - Do not add a service or a paid account without telling the owner what it is and what it costs.
 

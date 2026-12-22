@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 
 const root = new URL("..", import.meta.url).pathname;
 const at = (path) => root + path;
@@ -17,10 +17,18 @@ const output = (command, args) => {
 const envHas = (path, name) =>
   existsSync(at(path)) && new RegExp(`^${name}=.+`, "m").test(readFileSync(at(path), "utf8"));
 
+const mobile = existsSync(at("apps/mobile/app.json"));
+const started = !/name: "Starter"/.test(readFileSync(at("apps/web/lib/site.ts"), "utf8"));
+
 const checks = [
   {
-    name: "Node 22 or newer",
-    ok: Number(process.versions.node.split(".")[0]) >= 22,
+    name: "Project named",
+    ok: started,
+    fix: 'Not started yet. When the owner says "start", use the start skill.'
+  },
+  {
+    name: "Node 24 or newer",
+    ok: Number(process.versions.node.split(".")[0]) >= 24,
     fix: "Install the current Node LTS from nodejs.org."
   },
   {
@@ -32,6 +40,13 @@ const checks = [
     name: "Dependencies installed",
     ok: existsSync(at("node_modules")),
     fix: "Run: pnpm install"
+  },
+  {
+    name: "Skills linked for Claude",
+    ok: readdirSync(at(".agents/skills")).every((skill) =>
+      existsSync(at(`.claude/skills/${skill}/SKILL.md`))
+    ),
+    fix: "Run: node scripts/link-skills.mjs"
   },
   {
     name: "GitHub remote set",
@@ -54,6 +69,28 @@ const checks = [
     fix: "Link the Vercel project (setup skill, step 4)."
   }
 ];
+
+if (mobile) {
+  checks.push(
+    {
+      name: "Phone app knows the Convex URL",
+      ok: envHas("apps/mobile/.env.local", "EXPO_PUBLIC_CONVEX_URL"),
+      fix: "Copy CONVEX_URL from packages/backend/.env.local into apps/mobile/.env.local as EXPO_PUBLIC_CONVEX_URL."
+    },
+    {
+      name: "iPhone simulator tools installed",
+      ok: process.platform === "darwin" && output("xcrun", ["simctl", "help"]) !== null,
+      fix: "Needs a Mac with Xcode from the App Store. Without one, build in the cloud (mobile skill)."
+    },
+    {
+      name: "Phone app linked to Expo",
+      ok: Boolean(
+        JSON.parse(readFileSync(at("apps/mobile/app.json"), "utf8")).expo.extra?.eas?.projectId
+      ),
+      fix: "Only needed for TestFlight and the App Store (mobile skill, step 3)."
+    }
+  );
+}
 
 for (const check of checks) {
   console.log(

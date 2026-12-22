@@ -7,7 +7,8 @@
       "Bash(pnpm format*)",
       "Bash(pnpm typecheck)",
       "Bash(pnpm build)",
-      "Bash(pnpm doctor)",
+      "Bash(pnpm checkup)",
+      "Bash(pnpm mobile*)",
       "Bash(git status*)",
       "Bash(git diff*)",
       "Bash(git log*)"

@@ -9,22 +9,25 @@
     "web": "pnpm --filter web dev",
     "backend": "pnpm --filter @workspace/backend dev",
     "backend:push": "pnpm --filter @workspace/backend exec convex dev --once",
+    "mobile": "pnpm --filter mobile start",
+    "mobile:ios": "pnpm --filter mobile ios",
+    "mobile:android": "pnpm --filter mobile android",
     "lint": "oxlint .",
     "lint:fix": "oxlint --fix .",
     "format": "oxfmt .",
     "format:check": "oxfmt --check .",
     "typecheck": "turbo typecheck",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm build",
-    "doctor": "node scripts/doctor.mjs",
-    "prepare": "husky"
+    "checkup": "node scripts/doctor.mjs",
+    "prepare": "husky && node scripts/link-skills.mjs"
   },
   "devDependencies": {
     "@workspace/typescript-config": "workspace:*",
     "husky": "^9.0.11",
-    "lint-staged": "^15.5.2",
-    "oxfmt": "^0.82.0",
-    "oxlint": "^1.97.0",
-    "turbo": "^2.11.13",
+    "lint-staged": "^17.7.1",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
+    "turbo": "^2.11.17",
     "typescript": "~6.0.2"
   },
   "lint-staged": {
@@ -34,7 +37,7 @@
     ]
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   },
-  "packageManager": "pnpm@11.25.0"
+  "packageManager": "pnpm@11.29.1"
 }
